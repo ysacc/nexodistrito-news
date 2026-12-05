@@ -1,0 +1,7 @@
+export type Entry={title:string;section:string;source:string;reference:string;summary:string;body:string};
+export const entries:Entry[] = [
+
+{title:"Qué puede guardar una aplicación web instalable",section:"Tecnología",source:"MDN",reference:"https://developer.mozilla.org/es/docs/Web/API/Service_Worker_API",summary:"Guía sobre PWA",body:"Un service worker puede responder a solicitudes con recursos guardados previamente. En un portal de juegos, eso permite preparar archivos públicos para una partida sin conexión. La experiencia depende de los recursos que el sitio haya decidido guardar y de si el navegador aún los conserva."},
+{title:"Dónde buscar las fechas de estreno de un anime",section:"Anime y Manga",source:"Crunchyroll",reference:"https://www.crunchyroll.com/simulcastcalendar",summary:"Guía de estrenos",body:"Consulta el calendario oficial de la plataforma que distribuye la serie en tu región. La fecha de emisión original, el estreno en tu país y la llegada de un doblaje pueden ser distintos. Comprueba la edición y la zona horaria al anotar un estreno."},
+{title:"Cómo leer una ficha de videojuego antes de jugar",section:"Videojuegos",source:"ESRB",reference:"https://www.esrb.org/ratings-guide/",summary:"Guía de clasificaciones",body:"Una clasificación por edad resume a qué público se dirige un juego. Sus descriptores detallan el contenido y algunos sistemas informan también sobre compras o interacción en línea. Consulta la clasificación aplicable a tu país y revisa por separado los requisitos del juego."},
+];
