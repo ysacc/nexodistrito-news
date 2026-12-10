@@ -7,3 +7,7 @@ En desarrollo, `/identity/*` se reenvía al backend local de Arcade Nexus en `lo
 Configura news.nexodistrito.lat en el proyecto de Vercel. El contenido inicial reúne guías editoriales con fuentes enlazadas.
 
 Pendientes: administración editorial propia y monetización. La base de identidad existente es Neon Auth mediante Arcade Nexus; no hay una integración Supabase en esta app.
+
+## Script común de NexoDistrito
+
+El sitio sirve `nexo-common-27433e28647e.js` desde su propio dominio. La fuente canónica es `backend/portal/nexo-common.js` de `ysacc/core-defense`, en el commit `0ccbffc`. Para actualizar, copia el archivo, usa los primeros 12 caracteres de su SHA-256 en el nombre y actualiza `app/layout.tsx`.

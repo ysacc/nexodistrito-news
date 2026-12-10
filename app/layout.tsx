@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./site.css";
 export default function Layout({children}:{children:ReactNode}) {
   return <html lang="es"><body>{children}
-    <Script src="https://games.nexodistrito.lat/nexo-common.js?v=4" strategy="afterInteractive" />
+    <Script src="/nexo-common-27433e28647e.js" strategy="afterInteractive" />
     <Script src="/kofi-widget.js" strategy="afterInteractive" />
   </body></html>;
 }
