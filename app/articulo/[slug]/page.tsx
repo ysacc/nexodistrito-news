@@ -4,30 +4,43 @@ import { notFound } from "next/navigation";
 import { entries } from "../../records";
 import { site } from "../../site";
 
+const illustrations:Record<string,string>={
+  "fechas-estreno-anime":"/noticias-editorial.webp",
+  "aplicaciones-web-instalables":"/tecnologia-editorial.webp",
+};
 type Props={params:Promise<{slug:string}>};
 async function resolve({params}:Props){
   const {slug}=await params;
-  const {origin,name}=await site();
+  const {origin,indexable}=await site();
   const visible=entries;
   const entry=visible.find(candidate=>candidate.slug===slug);
   if(!entry)notFound();
-  return {entry,origin,related:visible.filter(candidate=>candidate.slug!==slug).slice(0,3)};
+  return {entry,origin,indexable,related:visible.filter(candidate=>candidate.slug!==slug).slice(0,3)};
 }
 export async function generateMetadata(props:Props):Promise<Metadata>{
-  const {entry,origin}=await resolve(props);
+  const {entry,origin,indexable}=await resolve(props);
   const title=entry.title+" · NexoDistrito";
   const canonical=origin+"/articulo/"+entry.slug;
-  return {title,description:entry.body,alternates:{canonical},
-    openGraph:{title,description:entry.body,url:canonical,type:"article"}};
+  const images=[origin+(illustrations[entry.slug] ?? "/noticias-editorial.webp")];
+  return {title,description:entry.body,alternates:{canonical},robots:{index:indexable,follow:true},
+    openGraph:{title,description:entry.body,url:canonical,type:"article",locale:"es_PE",section:entry.section,images},
+    twitter:{card:"summary_large_image",title,description:entry.body,images}};
 }
 export default async function Detail(props:Props){
-  const {entry,related}=await resolve(props);
-  const illustration=entry.slug==="fechas-estreno-anime"?"/noticias-editorial.webp":
-    entry.slug==="aplicaciones-web-instalables"?"/tecnologia-editorial.webp":null;
+  const {entry,origin,related}=await resolve(props);
+  const illustration=illustrations[entry.slug];
+  const schema={
+    "@context":"https://schema.org","@type":"Article",headline:entry.title,
+    description:entry.body,inLanguage:"es",articleSection:entry.section,
+    mainEntityOfPage:origin+"/articulo/"+entry.slug,
+    publisher:{"@type":"Organization",name:"NexoDistrito",url:"https://nexodistrito.lat/"},
+    ...(illustration ? {image:origin+illustration} : {}),
+  };
   return <>
     <header><a className="brand" href="/">NexoDistrito / {entry.section}</a></header>
     <main className="detail">
       <a href="/">← Volver a la portada</a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replaceAll("<","\\u003c")}}/>
       <article className="reading">
         <p className="label">{entry.section} · {entry.summary}</p>
         <h1>{entry.title}</h1>

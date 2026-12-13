@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Catalog } from "./catalog";
 import { entries } from "./records";
+import { site } from "./site";
 
-export const metadata:Metadata={
-  title:"Noticias · NexoDistrito",
-  description:"Guías y análisis en español sobre tecnología, anime, manga y videojuegos.",
-  alternates:{canonical:"https://news.nexodistrito.lat/"},
-};
+export async function generateMetadata():Promise<Metadata>{
+  const {origin,indexable}=await site();
+  const title="Noticias y guías de videojuegos, anime y tecnología | NexoDistrito";
+  const description="Consulta guías en español sobre estrenos de anime, clasificación de videojuegos y aplicaciones web.";
+  const url=origin+"/";
+  const images=[origin+"/noticias-editorial.webp"];
+  return {title,description,alternates:{canonical:url},robots:{index:indexable,follow:true},
+    openGraph:{title,description,url,images,type:"website",locale:"es_PE"},
+    twitter:{card:"summary_large_image",title,description,images}};
+}
 export default function Home(){
   const lead=entries.find(entry=>entry.slug==="fechas-estreno-anime")!;
   return <div className="news">
@@ -36,6 +42,6 @@ export default function Home(){
       </section>
       <Catalog entries={entries}/>
     </main>
-    <footer>NexoDistrito <a href="https://games.nexodistrito.lat">Arcade Nexus</a></footer>
+    <footer><a href="https://nexodistrito.lat/">NexoDistrito</a> <a href="https://games.nexodistrito.lat/">Arcade Nexus</a> <a href="https://wikigames.nexodistrito.lat/">WikiGames</a></footer>
   </div>;
 }
