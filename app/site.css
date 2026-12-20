@@ -43,3 +43,8 @@ select{font:inherit;color:inherit;background:#171926;border:1px solid #656b87;bo
   .news-row{gap:8px}
 }
 .article-art{display:block;width:100%;max-width:800px;height:auto;aspect-ratio:1.8;object-fit:cover;border-radius:9px;margin:20px 0}
+
+.news-pagination { align-items:center; justify-content:center; gap:10px; margin-block:18px; }
+.news-pagination button { min-height:44px; }
+.news-pagination button:disabled { opacity:.55; cursor:default; }
+.news-pagination span { font-size:.85rem; }
