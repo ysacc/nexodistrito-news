@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { Entry } from "./records";
+import { ArticleLink, NewsSponsoredHint } from "./news-sponsored";
 
 const pageSize = 12;
 
@@ -29,8 +30,8 @@ export function Catalog({entries}:{entries:Entry[]}) {
     </nav>
     <p role="status" className="news-results">{matches.length} {matches.length===1?"publicación":"publicaciones"}</p>
     <div className="news-list">{matches.slice(start,start+pageSize).map(entry=><article key={entry.slug} className="news-row">
-      <div><span className="label">{entry.section}</span><h3><a href={"/articulo/"+entry.slug}>{entry.title}</a></h3><p>{entry.summary}</p></div>
-      <a className="news-row-link" aria-label={"Leer "+entry.title} href={"/articulo/"+entry.slug}>Leer <span aria-hidden="true">↗</span></a>
+      <div><span className="label">{entry.section}</span><h3><ArticleLink href={"/articulo/"+entry.slug}>{entry.title}</ArticleLink></h3><p>{entry.summary}</p><NewsSponsoredHint/></div>
+      <ArticleLink className="news-row-link" aria-label={"Leer "+entry.title} href={"/articulo/"+entry.slug}>Leer <span aria-hidden="true">↗</span></ArticleLink>
     </article>)}</div>
     {pages>1&&<nav className="topic-list news-pagination" aria-label="Páginas de publicaciones">
       <button type="button" disabled={currentPage===1} onClick={()=>turnPage(-1)}>Anterior</button>
