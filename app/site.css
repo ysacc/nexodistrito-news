@@ -48,3 +48,10 @@ select{font:inherit;color:inherit;background:#171926;border:1px solid #656b87;bo
 .news-pagination button { min-height:44px; }
 .news-pagination button:disabled { opacity:.55; cursor:default; }
 .news-pagination span { font-size:.85rem; }
+
+/* The ad disclosure appears only for consented eligible visitors with a valid admin configuration. */
+.news-sponsored-disclosure{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;line-height:1.5;border:1px solid #829374;background:#25382c;color:#edf6d8;border-radius:8px;padding:12px 15px;margin:14px 0 18px;font-size:.88rem}
+.news-sponsored-disclosure strong{flex:0 0 auto;letter-spacing:.035em;color:#e8ffa5;font-size:.83rem}
+.news-sponsored-disclosure span{flex:1 1 220px}
+.news-sponsored-hint{display:block;font-size:.78rem;color:#d4e5aa;margin-top:8px;line-height:1.4}
+@media(max-width:600px){.news-sponsored-disclosure{gap:4px;padding:11px 12px}.news-sponsored-disclosure span{flex-basis:100%}}

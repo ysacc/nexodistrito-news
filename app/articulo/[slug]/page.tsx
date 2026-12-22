@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { entries } from "../../records";
 import { site } from "../../site";
+import { ArticleLink, NewsSponsoredNotice } from "../../news-sponsored";
 
 const illustrations:Record<string,string>={
   "fechas-estreno-anime":"/noticias-editorial.webp",
@@ -51,7 +52,8 @@ export default async function Detail(props:Props){
       </article>
       <section aria-labelledby="related">
         <h2 id="related">Más guías</h2>
-        <ul>{related.map(item=><li key={item.slug}><a href={"/articulo/"+item.slug}>{item.title}</a></li>)}</ul>
+        <NewsSponsoredNotice/>
+        <ul>{related.map(item=><li key={item.slug}><ArticleLink href={"/articulo/"+item.slug}>{item.title}</ArticleLink></li>)}</ul>
       </section>
     </main>
   </>;
