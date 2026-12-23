@@ -8,10 +8,10 @@ Configura news.nexodistrito.lat en el proyecto de Vercel. El contenido inicial r
 
 Pendientes: administración editorial propia y monetización. La base de identidad existente es Neon Auth mediante Arcade Nexus; no hay una integración Supabase en esta app.
 
-## Publicidad de selección (Noticias)
+## Publicidad OnClick (Noticias)
 
-Los enlaces internos de una guía/artículo mantienen su navegación nativa en la misma pestaña. La portada y las guías relacionadas pueden mostrar el aviso de una pestaña de oferta patrocinada si existe consentimiento publicitario afirmativo, sin señal GPC y si la sesión central confirma explícitamente que el visitante no ha iniciado sesión. Las sesiones autenticadas o indeterminadas quedan excluidas (protege los pases sin anuncios; esta app no consulta información privada).
+La portada y los artículos mantienen enlaces nativos y no incluyen avisos repetidos en sus tarjetas. El proveedor oficial Monetag OnClick (zona 12550755) puede abrir una oferta publicitaria en otra pestaña al interactuar con una página cuando existe consentimiento publicitario afirmativo, sin señal GPC y solo si la sesión central confirma explícitamente que el visitante no ha iniciado sesión. Las sesiones autenticadas o indeterminadas quedan excluidas.
 
-La preferencia existente `nexo_consent_v1` y el evento `nexo:consent-change` del ecosistema controlan la habilitación; no se añade otro consentimiento. Los porcentajes de rotación y la frecuencia proceden únicamente de `https://games.nexodistrito.lat/api/ads/direct-selection-config`. Un error, valor no válido o configuración antigua desactiva las ofertas. Se usa una marca de fecha sin identificadores en la cookie de alcance Nexo `nexo_sponsored_last_click_v1` y la clave local `nexo-sponsored-last-click-v1`, únicamente tras un clic elegible, sin duplicar la acción si el navegador bloquea una pestaña.
+La preferencia existente `nexo_consent_v1` y el evento `nexo:consent-change` del ecosistema controlan la habilitación; no se añade otro consentimiento. El porcentaje de visitas elegibles para Monetag y la activación proceden de `https://games.nexodistrito.lat/api/ads/direct-selection-config`. La frecuencia real la decide el proveedor oficial; ya no se usan redirecciones ni marcas de clic manuales. La fracción reservada a Adsterra no carga ningún Popunder hasta recibir un código oficial autorizado para Noticias.
 
-Pruebas de política (simulan las aperturas, no solicitan ningún destino de publicidad): `npm test`.
+Pruebas de política con DOM simulado (no solicitan publicidad): `npm test`.
