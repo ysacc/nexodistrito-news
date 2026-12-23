@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Catalog } from "./catalog";
-import { ArticleLink, NewsSponsoredNotice, NewsSponsoredHint } from "./news-sponsored";
 import { entries } from "./records";
 import { site } from "./site";
 
@@ -30,17 +29,15 @@ export default function Home(){
       <div className="news-masthead">
         <h1>Noticias</h1><p>Guías y análisis sobre anime, videojuegos y tecnología.</p>
       </div>
-      <NewsSponsoredNotice/>
       <section className="news-lead" aria-label="Guía destacada">
-        <ArticleLink className="news-cover" href={"/articulo/"+lead.slug} aria-label={lead.title}>
+        <a className="news-cover" href={"/articulo/"+lead.slug} aria-label={lead.title}>
           <Image src="/noticias-editorial.webp" alt="" width={768} height={512} priority sizes="(max-width: 760px) 95vw, 52vw"/>
-        </ArticleLink>
+        </a>
         <div className="news-lead-copy">
           <p className="label">{lead.section}</p>
-          <h2><ArticleLink href={"/articulo/"+lead.slug}>{lead.title}</ArticleLink></h2>
+          <h2><a href={"/articulo/"+lead.slug}>{lead.title}</a></h2>
           <p>{lead.body}</p>
-          <ArticleLink className="news-read" href={"/articulo/"+lead.slug}>Leer la guía <span aria-hidden="true">→</span></ArticleLink>
-          <NewsSponsoredHint/>
+          <a className="news-read" href={"/articulo/"+lead.slug}>Leer la guía <span aria-hidden="true">→</span></a>
         </div>
       </section>
       <Catalog entries={entries}/>
