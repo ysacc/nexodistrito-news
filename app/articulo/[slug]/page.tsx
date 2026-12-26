@@ -29,6 +29,12 @@ export async function generateMetadata(props:Props):Promise<Metadata>{
 export default async function Detail(props:Props){
   const {entry,origin,related}=await resolve(props);
   const illustration=illustrations[entry.slug];
+  const resources:Record<string,{href:string;label:string}[]>={
+    "aplicaciones-web-instalables":[{href:"https://games.nexodistrito.lat/",label:"Explorar juegos desde el navegador"}],
+    "clasificaciones-videojuegos":[{href:"https://games.nexodistrito.lat/",label:"Consultar el catálogo de juegos online"},{href:"https://wikigames.nexodistrito.lat/",label:"Consultar guías de videojuegos"}],
+    "fechas-estreno-anime":[{href:"https://anime.nexodistrito.lat/",label:"Explorar el portal de anime"}],
+  };
+  const links=resources[entry.slug]??[];
   const schema={
     "@context":"https://schema.org","@type":"Article",headline:entry.title,
     description:entry.body,inLanguage:"es",articleSection:entry.section,
@@ -48,6 +54,7 @@ export default async function Detail(props:Props){
         <p>{entry.body}</p>
         {entry.sections?.map(section=><section key={section.title}><h2>{section.title}</h2><p>{section.text}</p></section>)}
         <p><a href={entry.reference}>Consultar fuente · {entry.source}</a></p>
+        {links.length>0&&<section aria-labelledby="ecosystem-resources"><h2 id="ecosystem-resources">Recursos relacionados</h2><ul>{links.map(link=><li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul></section>}
       </article>
       <section aria-labelledby="related">
         <h2 id="related">Más guías</h2>
